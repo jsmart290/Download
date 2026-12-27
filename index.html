@@ -38,7 +38,7 @@ h1{font-size:30px;line-height:1.15;margin:2px 0 6px;font-weight:600}
 .note svg{width:20px;height:20px;fill:var(--grey);flex:none}
 .shots{display:flex;gap:12px;overflow-x:auto;padding:22px 2px 8px;scrollbar-width:none}
 .shots::-webkit-scrollbar{display:none}
-.shot{flex:none;width:158px;height:320px;border-radius:18px;overflow:hidden;position:relative;background:#161616;border:1px solid var(--line)}
+.shot{flex:none;width:158px;height:320px;border-radius:18px;overflow:hidden;position:relative;background:#161616;border:1px solid var(--line);cursor:pointer}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
 .sec{margin-top:34px}
 .secHead{display:flex;align-items:center;justify-content:space-between}
@@ -63,6 +63,15 @@ h1{font-size:30px;line-height:1.15;margin:2px 0 6px;font-weight:600}
 .foot{text-align:center;color:#666;font-size:13px;margin-top:38px}
 .foot b{color:var(--red)}
 a{color:var(--red2)}
+.viewer{position:fixed;inset:0;background:#000;z-index:99;display:none;flex-direction:column}
+.viewer.open{display:flex}
+.viewer .top{display:flex;align-items:center;gap:16px;padding:16px 18px;color:#fff;font-size:15px}
+.viewer .top button{background:none;border:0;padding:0;cursor:pointer}
+.viewer .top svg{width:26px;height:26px;fill:#fff;display:block}
+.viewer .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.viewer .track::-webkit-scrollbar{display:none}
+.viewer .page{flex:none;width:100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 14px 24px}
+.viewer .page img{max-width:100%;max-height:100%;border-radius:16px;object-fit:contain}
 </style>
 </head>
 <body>
@@ -92,14 +101,15 @@ a{color:var(--red2)}
 </div>
 
 <div class="shots">
-<div class="shot"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/1.jpg" alt="JS Mart Screenshot 1"></div>
-<div class="shot"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/2.jpg" alt="JS Mart Screenshot 2"></div>
-<div class="shot"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/3.jpg" alt="JS Mart Screenshot 3"></div>
-<div class="shot"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/4.jpg" alt="JS Mart Screenshot 4"></div>
-<div class="shot"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/5.jpg" alt="JS Mart Screenshot 5"></div>
-<div class="shot"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/6.jpg" alt="JS Mart Screenshot 6"></div>
-<div class="shot"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/7.jpg" alt="JS Mart Screenshot 7"></div>
-<div class="shot"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/8.jpg" alt="JS Mart Screenshot 8"></div>
+<div class="shot" onclick="openShot(0)"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/1.jpg" alt="JS Mart Screenshot 1"></div>
+<div class="shot" onclick="openShot(1)"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/2.jpg" alt="JS Mart Screenshot 2"></div>
+<div class="shot" onclick="openShot(2)"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/3.jpg" alt="JS Mart Screenshot 3"></div>
+<div class="shot" onclick="openShot(3)"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/4.jpg" alt="JS Mart Screenshot 4"></div>
+<div class="shot" onclick="openShot(4)"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/5.jpg" alt="JS Mart Screenshot 5"></div>
+<div class="shot" onclick="openShot(5)"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/6.jpg" alt="JS Mart Screenshot 6"></div>
+<div class="shot" onclick="openShot(6)"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/7.jpg" alt="JS Mart Screenshot 7"></div>
+<div class="shot" onclick="openShot(7)"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/8.jpg" alt="JS Mart Screenshot 8"></div>
+<div class="shot" onclick="openShot(8)"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/9.jpg" alt="JS Mart Screenshot 9"></div>
 </div>
 
 <div class="sec">
@@ -154,5 +164,30 @@ a{color:var(--red2)}
 <div class="foot">© 2026 <b>JS Mart</b> • All rights reserved • Made in Pakistan</div>
 
 </div>
+
+<div class="viewer" id="viewer">
+<div class="top">
+<button onclick="closeShot()" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
+<span id="count">1 / 9</span>
+</div>
+<div class="track" id="track" onscroll="updateCount()">
+<div class="page"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/1.jpg" alt="JS Mart Screenshot 1"></div>
+<div class="page"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/2.jpg" alt="JS Mart Screenshot 2"></div>
+<div class="page"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/3.jpg" alt="JS Mart Screenshot 3"></div>
+<div class="page"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/4.jpg" alt="JS Mart Screenshot 4"></div>
+<div class="page"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/5.jpg" alt="JS Mart Screenshot 5"></div>
+<div class="page"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/6.jpg" alt="JS Mart Screenshot 6"></div>
+<div class="page"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/7.jpg" alt="JS Mart Screenshot 7"></div>
+<div class="page"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/8.jpg" alt="JS Mart Screenshot 8"></div>
+<div class="page"><img src="https://raw.githubusercontent.com/jsmart290/Download/main/8.jpg" alt="JS Mart Screenshot 9"></div>
+</div>
+</div>
+
+<script>
+var viewer=document.getElementById('viewer'),track=document.getElementById('track'),count=document.getElementById('count');
+function openShot(i){viewer.classList.add('open');document.body.style.overflow='hidden';track.scrollLeft=i*track.clientWidth;count.textContent=(i+1)+' / 9';}
+function closeShot(){viewer.classList.remove('open');document.body.style.overflow='';}
+function updateCount(){var i=Math.round(track.scrollLeft/track.clientWidth);count.textContent=(i+1)+' / 9';}
+</script>
 </body>
 </html>
